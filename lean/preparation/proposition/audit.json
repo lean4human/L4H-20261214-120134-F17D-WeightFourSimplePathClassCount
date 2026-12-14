@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "k = 4 时偶支为零。奇支最小 k = 5，输出五。2k ≥ 8，偶支 6k ≥ 24，奇支 6k ≥ 30。结合 n − k ≥ 4，各处自然数减法均无需截断，Fin 0 给出空集。",
+      "clause": "count",
+      "conclusion": "类集合与 Fin (6k − 24) 或 Fin (6k − 25) 存在双射，分别对应 k 为偶数或奇数，因而断言原猜想的两个精确计数。",
+      "definitions": "目标用 n 和 n − k 参数化类集合，再用 k 模二是否为零选取目标 Fin 的大小。集合成员由完整自同构轨道、极小词长、权重四、非根及 P1 图共同确定。",
+      "dependencies": "长为 n 的词表至多有四的 n 次方个。把这些词表送到其自同构轨道，每个纳入计数的轨道都由其中一个极小词命中。所得有限集合基数恰等于 m 当且仅当存在与 Fin m 的等价。边界核对使用第 2 页定理 1.1。",
+      "hypotheses": "k ≥ 4，n ≥ max(2k − 2, 9)，被计数类的极小词长为 n、权重为四、图是大小为 n − k 的 P1。",
+      "nonvacuity": "n = 9 与 k = 4、5 都满足前提。定理 1.1 使 k = 4 时的尺寸 n − 4 不可能。第 14 页的例子给 k = 5 提供至少一个符合筛选的类。",
+      "quantifiers": "Lean 对每个 k 和 n 的自然数组合全称量化。外层两个蕴含依次引入原猜想的参数下限。",
+      "scope_and_credit": "README 第 5–6 行和 Target 第 87–90 行逐字命中。Cooper 与 Rowland 的 arXiv:1307.8216v2（2014 年 4 月 22 日）第 5 节第 21 页首条猜想给出公式。第 2、14 页分别给出上界及其锐性例。https://arxiv.org/pdf/1307.8216v2#page=21 https://arxiv.org/pdf/1307.8216v2#page=2 https://arxiv.org/pdf/1307.8216v2#page=14",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "词表表示允许冗余逆字母。极小见证若含可消去的相邻逆字母，或能以内共轭去掉首尾相逆字母，就存在同轨道更短代表。极小见证因而已经循环约化。目标范围从 n ≥ 9 起。",
+      "clause": "orbit-minimum-weight",
+      "conclusion": "Lean 的轨道对应论文的自同构共轭类，词表最小长度对应纸面的极小词长。固定一个极小见证的权重四等价于该类所有极小词的权重四。",
+      "definitions": "Fin 2 标记两个基元，布尔符号区分基元及其逆。词表按顺序求值为自由群元素。权重按基元索引过滤两次，忽略符号并取两数之小。",
+      "dependencies": "约化正规形给出每个群元素的最短词表。由于内自同构包含在全轨道内，在全部词表上取最小与在循环约化代表上取最小一致。第 20 页说明保长的一字母移动保留被改动基元的无符号次数，再由总长固定得到另一次数也固定。内共轭与带符号置换在极小代表之间同样保持权重，最小层的 Whitehead 连通性传递该不变量。",
+      "hypotheses": "源文在秩二自由群工作。权重在同一轨道上取共同值的论证适用于轨道极小词。第 81–83 行先要求极小见证再检验权重四。",
+      "nonvacuity": "每个轨道有非空的词表表示集合，长度在自然数中取得最小值。论文第 14 页的锐性例给出目标范围内权重四的极小词。",
+      "quantifiers": "轨道成员条件对所有群元素取遍，并要求存在一个乘法自同构将起点送到该元素。极小性检查所有求值落在该轨道中的词表。",
+      "scope_and_credit": "README 第 14 行和 Target 第 3–21 行逐字命中，使用该定义的筛选见第 80–85 行。Cooper 与 Rowland 的 arXiv:1307.8216v2（2014 年 4 月 22 日）第 1–3 页定义轨道和极小性，第 20 页给出权重及其不变性。https://arxiv.org/pdf/1307.8216v2#page=1 https://arxiv.org/pdf/1307.8216v2#page=3 https://arxiv.org/pdf/1307.8216v2#page=20",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "共轭可生成更长的线性代表。用整个 J 轨道作集合仍给出相同的等价关系，实际编号只取极小代表。若置换固定某顶点，该顶点仍只出现一次。",
+      "clause": "quotient-vertices",
+      "conclusion": "两个极小词表示同一顶点，当且仅当其求值在同一个 J 轨道。Fin size 的单射和覆盖条件使 size 为商图的顶点数。",
+      "definitions": "两种置换与四种符号翻转给出八种带符号基置换。cooperRowlandVertex 返回整个 J 轨道，cooperRowlandMinima 只选落在 W 中、长为 n 且极小的词表。",
+      "dependencies": "带符号基置换是子群，内自同构在全自同构群中正规。任意生成积都可整理为先作带符号置换再作一次共轭，反向复合也在 J 中。两个此类轨道相交则相等，故用集合比较的单射与按成员关系的覆盖一起给出顶点双射。",
+      "hypotheses": "图的代表是同一全自同构轨道内的极小词。带符号置换及共轭只用于判定它们给出的商顶点。",
+      "nonvacuity": "恒等置换、全不翻转与单位共轭元见证自反性。待计数轨道有极小见证，故有至少一个商顶点。",
+      "quantifiers": "每个顶点的轨道成员由存在一个基元置换、逐基元符号翻转和共轭元给出。第 71–74 行要求编号的顶点互异，并覆盖所有长度为 n 的极小词。",
+      "scope_and_credit": "README 第 16 行和 Target 第 47–55 行逐字命中，顶点编号见第 70–74 行。Cooper 与 Rowland 的 arXiv:1307.8216v2（2014 年 4 月 22 日）第 2 页列出八种置换，第 2 节第 5–6 页定义 J 与极小词商顶点。https://arxiv.org/pdf/1307.8216v2#page=2 https://arxiv.org/pdf/1307.8216v2#page=5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "i = j 时同样计数自环，两个标签落到同一目标时给出两条边。若像的循环约化长度大于 n，其求值无法落入任何极小顶点的 J 轨道。",
+      "clause": "directed-edge-multiplicity",
+      "conclusion": "每个符合条件的主一字母自同构独立贡献一条有向边。该数等于论文给该有序顶点对的边重数。",
+      "definitions": "标签选择要改动的基元 y 与另一基元的符号。正字母 y 替换为 y 后接该乘子，负字母替换为乘子的逆后接 y 的逆。另一基元保持固定。Nat.card 计数满足目的轨道成员条件的标签。",
+      "dependencies": "四种代换的逆由翻转乘子的符号给出。第 3 页将它们确定为四个内自同构模类的主代表。换源代表时，内共轭被自同构送为内共轭，带符号置换共轭则重排四个模类。换终点代表保持同一个 J 轨道。由第 6 页的论证，计数与代表选择无关。",
+      "hypotheses": "源点和终点由同一类的极小词代表。判断在自由群内作。求值先吸收自由约化，随后按共轭及带符号置换检查目标归属。循环约化只改变共轭代表，因而先对像作循环约化再检验会得到同一判断。",
+      "nonvacuity": "标签集有四个元素。论文第 6 页 class 4.3 的例子显示可以有两个标签落入同一目标顶点，也可以出现自环。",
+      "quantifiers": "对每个有序顶点对 i、j，使用 i 的选定极小代表，对四个标签分别检验其像是否落在 j 的 J 轨道。",
+      "scope_and_credit": "README 第 16 行和 Target 第 57–78 行逐字命中。Cooper 与 Rowland 的 arXiv:1307.8216v2（2014 年 4 月 22 日）第 3 页列主移动，第 2 节第 5–6 页定义边及证明重数与代表无关。https://arxiv.org/pdf/1307.8216v2#page=3 https://arxiv.org/pdf/1307.8216v2#page=5 https://arxiv.org/pdf/1307.8216v2#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "长度不足二时计数为零。长度至少二时每个循环起点恰检查一次，保留重叠出现。整数差允许负值，绝对值与计数的先后顺序无关。",
+      "clause": "root-word",
+      "conclusion": "两个自然数等式共同表达 |p_w(ab) − p_w(ab⁻¹)| = p_w(aa) = p_w(bb)，与论文第 4 页的定义一致。",
+      "definitions": "将词表与其循环左移配对得到相邻有序对。二字母词 xy 的逆对是先反转顺序再分别反号所得的 y⁻¹x⁻¹。对 ab 与 ab⁻¹ 两计数先作整数差，再以 natAbs 取绝对值。",
+      "dependencies": "循环移位枚举所有起点，包含尾字母接首字母的相邻对。循环约化时这些相邻对与论文给出的循环子词相同。把原词和逆词两个有序对作为过滤条件即可得到两类出现的总数。",
+      "hypotheses": "根词须循环约化，包括首尾接缝处不能是一对相逆字母。纸面二字母计数的长度约定适用于长度不足二的输入。",
+      "nonvacuity": "论文的 aabb 示例循环约化，aa、bb 和 ab 的计数各为一，ab⁻¹ 的计数为零，符合根词等式。",
+      "quantifiers": "根词谓词检查一个词表，循环约化条件遍历所有循环相邻对。第 84 行对求值落在 W 中的每个词表排除满足此谓词者。",
+      "scope_and_credit": "README 第 18 行和 Target 第 23–45 行逐字命中。Cooper 与 Rowland 的 arXiv:1307.8216v2（2014 年 4 月 22 日）第 1 节第 3–4 页给出循环子词约定及根词定义，第 5 页定义根类与非根类。https://arxiv.org/pdf/1307.8216v2#page=3 https://arxiv.org/pdf/1307.8216v2#page=4 https://arxiv.org/pdf/1307.8216v2#page=5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "size = 1 时只剩一个对角点对，所需边重数为零。若 size = 0，则不能覆盖已有极小见证的轨道。第 87–90 行的参数保证 size ≥ 4。",
+      "clause": "non-root-simple-path",
+      "conclusion": "恰好计入全自同构轨道中无根词、图为指定大小的简单路径且极小词长和权重符合要求的类。每条相邻边双向各一，非相邻边与自环重数均为零。",
+      "definitions": "cooperRowlandIsP1 用极小词代表的单射和穷尽条件取得顶点编号。两个编号相差一时边重数为一，其余为零。类集合另要求 W 等于见证词的全自同构轨道、权重为四并且没有根词。",
+      "dependencies": "对照有限路径沿一端到另一端编号即可得到 Lean 所需的见证。反向用编号的互异、覆盖与所有有序点对的等式恢复恰好同一个有向路径图。根词谓词中的循环约化条件限定排除范围，与论文以循环约化词定义根词一致。",
+      "hypotheses": "路径性质在极小词的 J 商图上检查。原文定理 2.1 的 P1 分类从非根类出发，Lean 在路径谓词外显式加入该条件。",
+      "nonvacuity": "论文第 14 页给出 n ≥ 9 时大小为 n − 5 的权重四 P1 类。第 7 页图示明确包含无环单点的退化路径。",
+      "quantifiers": "每个待计数 W 须存在指定长度的极小词见证。非根条件全称遍历该轨道中的词表，路径条件存在一组 Fin size 编号并全称检查有序点对。",
+      "scope_and_credit": "README 第 18 行和 Target 第 68–85 行逐字命中。Cooper 与 Rowland 的 arXiv:1307.8216v2（2014 年 4 月 22 日）第 5 页定义非根类，第 7 页定理 2.1 图示刻画 P1，第 14 页给出所用实例。https://arxiv.org/pdf/1307.8216v2#page=5 https://arxiv.org/pdf/1307.8216v2#page=7 https://arxiv.org/pdf/1307.8216v2#page=14",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2f221783db2903897c200df5906072afe5439145ffcfabc02daae077e76f1b63",
+  "repository": "lean4human/L4H-20261214-120134-F17D-WeightFourSimplePathClassCount",
+  "reviewer_operation": "site-review-N6sFFPvzEN-IJTIdDFV7hs6k2TaE8pxnDUo6SPvILeo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "冻结登记修订为 1，原稿提交为 50c70e2465882c4e8c732b7a42dea702c0cb4f21。当前 README.md、Target.lean 和两个上下文文件与前次冻结读回逐字节一致。README 第 1、5–6、10、14–18 行分别与登记英文题名、陈述、来源及定义逐字相符。登记增加主题分类，两种语言的数学正文与原业务稿一致。登记解码后的 leanStatement、业务稿 Lean 文本及冻结 Target.lean 字节相同。其 SHA-256 为 fa716a596b92c2f325252d400115f337ab2af820f128269dd94c72dd3b2cd15f，与冻结坐标相符。所有六组引文与 Lean 片段都在对应文件内唯一并连续命中。\n\nCooper 与 Rowland 的 arXiv:1307.8216v2（2014 年 4 月 22 日）以首页署名、版本行与第 5 节原页核对。所核 PDF 的 SHA-256 为 8dd9410b1d37d77f045c7d293aa634cf57e9710de7ef235684d47b48bc1f2301。第 21 页首条写道 “Conjecture. For k ≥ 4 and n ≥ max(2k − 2, 9), the number of (P1) classes of size n − k whose minimal words have length n and weight 4 is”，随后给出偶支 6k − 24 和奇支 6k − 25。冻结题文展开了参数的自然数域与 P1 类的定义，保持全部假设与结论。第 22 页首句 “We leave these conjectures and their generalizations as open problems.” 支持登记的 2014-04-22 开放状态。登记作者与原猜想引用的提出者均为 Bobbe Cooper 和 Eric Rowland。https://arxiv.org/pdf/1307.8216v2#page=1 https://arxiv.org/pdf/1307.8216v2#page=21 https://arxiv.org/pdf/1307.8216v2#page=22\n\n登记的定义引文覆盖第 3–5 页的根词与非根类、第 5–6 页的商顶点和边、第 7 页的 P1 路径及单顶点情形，以及第 20 页的权重不变性。逐条审计说明全轨道、极小词、权重、J 商、边重数、根词排除和路径编号如何共同确定受计数集合。固定长度的有限词表穷尽这些轨道，目标的 Fin 双射覆盖精确计数和零计数。https://arxiv.org/pdf/1307.8216v2#page=4 https://arxiv.org/pdf/1307.8216v2#page=5 https://arxiv.org/pdf/1307.8216v2#page=6 https://arxiv.org/pdf/1307.8216v2#page=7 https://arxiv.org/pdf/1307.8216v2#page=20\n\n两位作者的定理 1.1 给出 n ≥ 9 时图大小至多为 n − 5，已推出 k = 4 的零计数。第 14 页的锐性例词含四个 b 或其逆字母，对每个 n ≥ 9 给出一个符合 k = 5 筛选的类。第 20 页报告 9 ≤ n ≤ 20 的五个大小为 n − 5 的 P1 类均为权重四。附录 C 第 27 页按词长和顶点数跨权重汇总。原版把超出这些特例和有限数据的全称公式留作猜想。https://arxiv.org/pdf/1307.8216v2#page=2 https://arxiv.org/pdf/1307.8216v2#page=14 https://arxiv.org/pdf/1307.8216v2#page=20 https://arxiv.org/pdf/1307.8216v2#page=22 https://arxiv.org/pdf/1307.8216v2#page=27",
+  "source_digest": "e3be56183d0f9600d492b1d6fdadd948abaa9253e5215996ca702b603d5ea9d0",
+  "target_id": "proposition"
+}
