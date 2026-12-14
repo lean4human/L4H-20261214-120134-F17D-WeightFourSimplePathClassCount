@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "fa716a596b92c2f325252d400115f337ab2af820f128269dd94c72dd3b2cd15f",
-      "source": {
-        "revision": "50c70e2465882c4e8c732b7a42dea702c0cb4f21",
-        "path": "README.md",
-        "sha256": "e3be56183d0f9600d492b1d6fdadd948abaa9253e5215996ca702b603d5ea9d0",
-        "authors": [
-          "Bobbe Cooper",
-          "Eric Rowland"
-        ],
-        "locator": "Section 5, printed and PDF page 21, first conjecture on the page, on weight-four simple-path classes.",
-        "prior_credit": "Cooper and Rowland proposed the count. Theorem 1.1 gives a zero count when the class size is four less than the minimal word length, within the conjecture's range. Section 5 reports finite weight-specific data, and Appendix C tabulates simple-path classes by length and size."
-      },
       "reading": {
         "en": {
           "statement": "Prove or disprove the following conjecture. For every $k,n\\in\\mathbb{N}$ with $k\\ge 4$ and $n\\ge\\max(2k-2,9)$, the number of automorphic conjugacy classes of $F_2$ of type $(P1)$ and size $n-k$ whose minimal words have length $n$ and weight $4$ is\n$$\\begin{cases}6k-24 & \\text{if } k\\equiv 0\\pmod 2,\\\\6k-25 & \\text{if } k\\equiv 1\\pmod 2.\\end{cases}$$",
@@ -36,7 +23,44 @@
           "title": "Cooper–Rowland 的权重四简单路径类计数猜想",
           "value": "形式化目标刻画给定极小词长、权重和简单路径大小时，全自同构轨道数随参数奇偶性变化的精确公式。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "k 为四或五时，n ≥ 9 给出 n − k ≥ 4。k ≥ 6 时，n ≥ 2k − 2 给出 n − k ≥ k − 2 ≥ 4。偶支从 k = 4 开始且输出零，奇支从 k = 5 开始且输出五。所有阈值与结论中的自然数减法在相应假设下均与纸面算术一致。P1 的一般定义允许无自环的单顶点，本猜想范围内的图至少有四个顶点。",
+        "correspondence": {
+          "conclusion": "符合条件的类的精确数目在 k 为偶数时是 6k − 24，在 k 为奇数时是 6k − 25。Lean 以类集合的子类型与相应 Fin 类型之间存在双射表示。",
+          "correspondence": "登记中英文陈述具有相同量词、阈值、类别、权重、图大小和奇偶计数。六组 excerpt 与 lean_fragment 分别在冻结 README.md 和 Target.lean 中逐字连续命中。登记修订 1 的 Lean 正文与冻结文件及原业务稿逐字节一致。",
+          "definitions": "第 1–3 页定义全自同构轨道、极小词和四种主一字母自同构。第 3–5 页给出循环子词计数、根词及非根类。第 5–7 页定义商图、边重数及 P1，第 20 页定义权重并说明其在所有极小代表上不变。https://arxiv.org/pdf/1307.8216v2#page=2 https://arxiv.org/pdf/1307.8216v2#page=3 https://arxiv.org/pdf/1307.8216v2#page=4 https://arxiv.org/pdf/1307.8216v2#page=5 https://arxiv.org/pdf/1307.8216v2#page=6 https://arxiv.org/pdf/1307.8216v2#page=7 https://arxiv.org/pdf/1307.8216v2#page=20",
+          "hypotheses": "对自然数 k、n 取全称量词，要求 k ≥ 4 且 n ≥ max(2k − 2, 9)。被计数的全自同构轨道必须是非根 P1 类，商图有 n − k 个顶点，极小词长为 n，权重为四。",
+          "reviewer": "site-review-N6sFFPvzEN-IJTIdDFV7hs6k2TaE8pxnDUo6SPvILeo",
+          "scope": "原猜想给定显式词长阈值和奇偶公式。第 20 页相邻猜想涉及固定差额后的最终恒定性，第 21 页其余猜想涵盖折叠路径及单顶点类。第 22 页的开放状态声明对应 2014 年 4 月 22 日的版本。本次核对为静态来源评审。https://arxiv.org/pdf/1307.8216v2#page=20 https://arxiv.org/pdf/1307.8216v2#page=21 https://arxiv.org/pdf/1307.8216v2#page=22",
+          "source_statement": "Bobbe Cooper 与 Eric Rowland 合著 Classification of automorphic conjugacy classes in the free group on two generators，arXiv:1307.8216v2，2014 年 4 月 22 日。目标对应第 5 节印刷及 PDF 第 21 页首条无编号猜想。https://arxiv.org/pdf/1307.8216v2#page=21"
+        },
+        "dependencies": "Target.lean 导入 Mathlib。静态对应使用自由群的约化正规形和循环约化、内自同构群正规性、论文的边重数代表无关性及极小词权重不变性。定理 1.1 和有限计算为原猜想的已有成果提供归功依据。",
+        "domains": "k、n、词长、权重及顶点数均取自然数。词表由两个基生成元的正负字母组成。计数对象是自由群元素在全自同构群下的轨道，图顶点是在该轨道内对极小词再按内自同构和带符号基置换取商所得的类。",
+        "evidence": {
+          "audit_sha256": "e943af7badc70f5715efafd499a6f9264db5a3f37a47c9d2babfab728e673c2a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2f221783db2903897c200df5906072afe5439145ffcfabc02daae077e76f1b63"
+        },
+        "nonvacuity": "两支在 n = 9 时分别允许 k = 4 和 k = 5。定理 1.1 证明 k = 4 时的计数为零。第 14 页的锐性例给每个 n ≥ 9 提供一个符合 k = 5 筛选条件的权重四 P1 类。第 20 页报告 9 ≤ n ≤ 20 的五个最大 P1 类均为权重四。https://arxiv.org/pdf/1307.8216v2#page=2 https://arxiv.org/pdf/1307.8216v2#page=14 https://arxiv.org/pdf/1307.8216v2#page=20",
+        "preparer": "site-publication-50c70e2465882c4e8c732b7a42dea702c0cb4f21",
+        "reviewer": "site-review-N6sFFPvzEN-IJTIdDFV7hs6k2TaE8pxnDUo6SPvILeo",
+        "source_sha256": "e3be56183d0f9600d492b1d6fdadd948abaa9253e5215996ca702b603d5ea9d0",
+        "target_digest": "fa716a596b92c2f325252d400115f337ab2af820f128269dd94c72dd3b2cd15f"
+      },
+      "source": {
+        "authors": [
+          "Bobbe Cooper",
+          "Eric Rowland"
+        ],
+        "locator": "Section 5, printed and PDF page 21, first conjecture on the page, on weight-four simple-path classes.",
+        "path": "README.md",
+        "prior_credit": "Cooper and Rowland proposed the count. Theorem 1.1 gives a zero count when the class size is four less than the minimal word length, within the conjecture's range. Section 5 reports finite weight-specific data, and Appendix C tabulates simple-path classes by length and size.",
+        "revision": "50c70e2465882c4e8c732b7a42dea702c0cb4f21",
+        "sha256": "e3be56183d0f9600d492b1d6fdadd948abaa9253e5215996ca702b603d5ea9d0"
+      },
+      "state": "ready",
+      "target_digest": "fa716a596b92c2f325252d400115f337ab2af820f128269dd94c72dd3b2cd15f"
     }
   }
 }
