@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-120134-F17D-WeightFourSimplePathClassCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "fa716a596b92c2f325252d400115f337ab2af820f128269dd94c72dd3b2cd15f",
+      "source": {
+        "revision": "50c70e2465882c4e8c732b7a42dea702c0cb4f21",
+        "path": "README.md",
+        "sha256": "e3be56183d0f9600d492b1d6fdadd948abaa9253e5215996ca702b603d5ea9d0",
+        "authors": [
+          "Bobbe Cooper",
+          "Eric Rowland"
+        ],
+        "locator": "Section 5, printed and PDF page 21, first conjecture on the page, on weight-four simple-path classes.",
+        "prior_credit": "Cooper and Rowland proposed the count. Theorem 1.1 gives a zero count when the class size is four less than the minimal word length, within the conjecture's range. Section 5 reports finite weight-specific data, and Appendix C tabulates simple-path classes by length and size."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove the following conjecture. For every $k,n\\in\\mathbb{N}$ with $k\\ge 4$ and $n\\ge\\max(2k-2,9)$, the number of automorphic conjugacy classes of $F_2$ of type $(P1)$ and size $n-k$ whose minimal words have length $n$ and weight $4$ is\n$$\\begin{cases}6k-24 & \\text{if } k\\equiv 0\\pmod 2,\\\\6k-25 & \\text{if } k\\equiv 1\\pmod 2.\\end{cases}$$",
+          "title": "Cooper–Rowland’s conjecture on weight-four simple-path classes",
+          "value": "The target states an exact parity-dependent count of full automorphism orbits with prescribed minimal length, weight and simple-path size."
+        },
+        "zh": {
+          "statement": "证明或否证下述猜想。对所有满足 $k\\ge 4$、$n\\ge\\max(2k-2,9)$ 的 $k,n\\in\\mathbb{N}$，自由群 $F_2$ 中，类型为 $(P1)$、大小为 $n-k$、极小词长度为 $n$ 且权重为 $4$ 的自同构共轭类数为\n$$\\begin{cases}6k-24 & \\text{若 } k\\equiv 0\\pmod 2,\\\\6k-25 & \\text{若 } k\\equiv 1\\pmod 2.\\end{cases}$$",
+          "title": "Cooper–Rowland 的权重四简单路径类计数猜想",
+          "value": "形式化目标刻画给定极小词长、权重和简单路径大小时，全自同构轨道数随参数奇偶性变化的精确公式。"
+        }
+      }
+    }
+  }
 }
